@@ -1,0 +1,238 @@
+/* === AETHERA STUDIO — DESIGN SYSTEM === */
+
+/* --- Keyframes --- */
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+@keyframes gradient-pan {
+  0%,100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  from { background-position: -600px 0; }
+  to   { background-position:  600px 0; }
+}
+@keyframes accordion-down {
+  from { height: 0; opacity: 0; }
+  to   { height: var(--h); opacity: 1; }
+}
+
+/* --- Hero Animations --- */
+.anim-rise        { animation: fade-rise 1s cubic-bezier(.22,1,.36,1) both; }
+.anim-rise-d1     { animation: fade-rise 1s cubic-bezier(.22,1,.36,1) .15s both; }
+.anim-rise-d2     { animation: fade-rise 1s cubic-bezier(.22,1,.36,1) .30s both; }
+.anim-rise-d3     { animation: fade-rise 1s cubic-bezier(.22,1,.36,1) .45s both; }
+.anim-rise-d4     { animation: fade-rise 1s cubic-bezier(.22,1,.36,1) .60s both; }
+.anim-fade        { animation: fade-in   .7s ease both; }
+.anim-float       { animation: float 6s ease-in-out infinite; }
+.anim-marquee     { animation: marquee 32s linear infinite; }
+.anim-spin-slow   { animation: spin-slow 20s linear infinite; }
+
+/* --- Scroll Reveal --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal-l  { opacity: 0; transform: translateX(-36px); transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); }
+.reveal-l.in { opacity: 1; transform: translateX(0); }
+.reveal-r  { opacity: 0; transform: translateX(36px);  transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); }
+.reveal-r.in { opacity: 1; transform: translateX(0); }
+.d-1 { transition-delay: .1s; }
+.d-2 { transition-delay: .2s; }
+.d-3 { transition-delay: .3s; }
+.d-4 { transition-delay: .4s; }
+.d-5 { transition-delay: .5s; }
+
+/* --- Gradient Text --- */
+.grad-text {
+  background: linear-gradient(135deg, #a78bfa, #ec4899, #f97316);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-pan 5s ease infinite;
+}
+
+/* --- Glass --- */
+.glass-white { background: rgba(255,255,255,0.7); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.5); }
+.glass-dark  { background: rgba(10,10,10,0.55); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.08); }
+
+/* --- Layout --- */
+.container  { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.75rem; }
+.sec        { padding: 6rem 0; }
+
+/* --- Typography --- */
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.h-display {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -.04em;
+  color: #0a0a0a;
+}
+.h-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  color: #0a0a0a;
+}
+.body-text { font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.75; color: #6b7280; }
+.caption   { font-family: 'Inter', sans-serif; font-size: .82rem; color: #9ca3af; }
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .8rem 2rem;
+  border-radius: 100px;
+  font-family: 'Inter', sans-serif;
+  font-size: .88rem;
+  font-weight: 500;
+  letter-spacing: .015em;
+  cursor: pointer;
+  transition: all .25s cubic-bezier(.22,1,.36,1);
+  text-decoration: none;
+  border: none;
+}
+.btn-dark  { background: #0a0a0a; color: #fff; }
+.btn-dark:hover  { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.22); }
+.btn-ghost { background: transparent; color: #0a0a0a; border: 1.5px solid #0a0a0a; }
+.btn-ghost:hover { background: #0a0a0a; color: #fff; transform: translateY(-3px); }
+.btn-white { background: #fff; color: #0a0a0a; }
+.btn-white:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.15); }
+.btn-purple { background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff; }
+.btn-purple:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(124,58,237,.35); }
+
+/* --- Cards --- */
+.card {
+  background: #fff;
+  border-radius: 1.5rem;
+  border: 1px solid #f0f0f2;
+  transition: all .35s cubic-bezier(.22,1,.36,1);
+}
+.card:hover { transform: translateY(-8px); box-shadow: 0 32px 80px rgba(0,0,0,.09); border-color: #e4e4e7; }
+.card-dark {
+  background: #111;
+  border-radius: 1.5rem;
+  border: 1px solid #222;
+  transition: all .35s cubic-bezier(.22,1,.36,1);
+}
+.card-dark:hover { transform: translateY(-8px); box-shadow: 0 32px 80px rgba(0,0,0,.5); border-color: #333; }
+
+/* --- Divider --- */
+.hr { width: 100%; height: 1px; background: #f0f0f2; }
+
+/* --- Tags --- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: .3rem .9rem;
+  border-radius: 100px;
+  font-family: 'Inter', sans-serif;
+  font-size: .78rem;
+  font-weight: 500;
+}
+
+/* --- Input / Textarea --- */
+.field {
+  width: 100%;
+  padding: .85rem 1.1rem;
+  background: #f9f9fb;
+  border: 1.5px solid #f0f0f2;
+  border-radius: .85rem;
+  font-family: 'Inter', sans-serif;
+  font-size: .92rem;
+  color: #0a0a0a;
+  outline: none;
+  transition: border-color .2s;
+}
+.field:focus { border-color: #7c3aed; background: #fff; }
+.field::placeholder { color: #d1d5db; }
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #fff; }
+::-webkit-scrollbar-thumb { background: #e4e4e7; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+
+/* --- Nav active indicator --- */
+.nav-link-active { color: #0a0a0a !important; }
+
+/* --- Shimmer loading placeholder --- */
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f2 25%, #fafafa 50%, #f0f0f2 75%);
+  background-size: 600px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* --- Star rating --- */
+.stars { color: #f59e0b; letter-spacing: .05em; }
+
+/* --- FAQ accordion --- */
+.faq-answer { overflow: hidden; max-height: 0; transition: max-height .4s cubic-bezier(.22,1,.36,1), opacity .3s ease; opacity: 0; }
+.faq-answer.open { max-height: 400px; opacity: 1; }
+
+/* --- Pricing toggle --- */
+.toggle-track {
+  width: 48px; height: 26px;
+  background: #e4e4e7;
+  border-radius: 100px;
+  position: relative;
+  cursor: pointer;
+  transition: background .2s;
+}
+.toggle-track.on { background: #7c3aed; }
+.toggle-thumb {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 20px; height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform .2s cubic-bezier(.22,1,.36,1);
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+.toggle-track.on .toggle-thumb { transform: translateX(22px); }
+
+/* --- Portfolio overlay --- */
+.portfolio-card { position: relative; overflow: hidden; border-radius: 1.5rem; cursor: pointer; }
+.portfolio-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,.85) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity .4s ease;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem;
+}
+.portfolio-card:hover .portfolio-overlay { opacity: 1; }
+.portfolio-card img { transform: scale(1); transition: transform .7s ease; display: block; width: 100%; height: 100%; object-fit: cover; }
+.portfolio-card:hover img { transform: scale(1.07); }
+
+/* === Hero specific === */
+.animate-fade-rise        { animation: fade-rise 0.9s cubic-bezier(.22,1,.36,1) both; }
+.animate-fade-rise-delay  { animation: fade-rise 0.9s cubic-bezier(.22,1,.36,1) 0.2s both; }
+.animate-fade-rise-delay-2{ animation: fade-rise 0.9s cubic-bezier(.22,1,.36,1) 0.4s both; }

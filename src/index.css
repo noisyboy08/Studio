@@ -1,0 +1,86 @@
+@import './styles/fonts.css';
+@import './styles/theme.css';
+@import './styles/nav.css';
+@import 'tailwindcss';
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #ffffff;
+  color: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Font helpers ── */
+.font-instrument { font-family: 'Instrument Serif', Georgia, serif; }
+.font-inter      { font-family: 'Inter', -apple-system, sans-serif; }
+
+/* ── Responsive grid fixes ── */
+@media (max-width: 768px) {
+  .container { padding: 0 1.25rem; }
+
+  /* Services list goes single col */
+  .container > div[style*="grid-template-columns: 1fr 2fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Work grid goes single col */
+  .container > div[style*="grid-template-columns: repeat(3"] {
+    grid-template-columns: 1fr !important;
+  }
+  .container > div[style*="grid-template-columns: repeat(3"] > div {
+    grid-column: span 1 !important;
+  }
+
+  /* About split */
+  .container > div[style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Contact split */
+  .container > div[style*="grid-template-columns: 1fr 1.6fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Footer grid */
+  footer > div > div[style*="grid-template-columns: 2fr 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  /* Pricing grid */
+  .container > div[style*="grid-template-columns: repeat(auto-fit, minmax(300px"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 15px; }
+}
+
+/* ── Utility: visually hidden ── */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border-width: 0;
+}
