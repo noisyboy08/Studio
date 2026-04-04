@@ -90,10 +90,14 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Full-bleed — not inside .container so type can span the viewport */}
+        {/* Full-bleed wordmark: one column per letter so the row uses the full width */}
         <div className="footer-hero-bleed" aria-hidden>
-          <div className="footer-hero-wrap">
-            <span className="footer-hero-type">STUDIO</span>
+          <div className="footer-hero-letters" role="presentation">
+            {'STUDIO'.split('').map((char, i) => (
+              <span key={i} className="footer-hero-letter">
+                {char}
+              </span>
+            ))}
           </div>
         </div>
 
