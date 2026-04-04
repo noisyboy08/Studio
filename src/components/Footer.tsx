@@ -1,79 +1,136 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import '../styles/footer.css';
 
-const LINKS = {
-  Studio: [
-    { label: 'Services', to: '/services' },
-    { label: 'Our Work', to: '/work' },
-    { label: 'About Us', to: '/about' },
-    { label: 'Pricing', to: '/pricing' },
-  ],
-  Support: [
-    { label: 'FAQ', to: '/faq' },
-    { label: 'Contact', to: '/contact' },
-    { label: 'Privacy Policy', to: '#' },
-    { label: 'Terms of Service', to: '#' },
-  ],
-};
+const FOOTER_NAV = [
+  { label: 'Home', path: '/' },
+  { label: 'Services', path: '/services' },
+  { label: 'Work', path: '/work' },
+  { label: 'About', path: '/about' },
+  { label: 'Pricing', path: '/pricing' },
+  { label: 'Contact', path: '/contact' },
+];
 
-const Footer: React.FC = () => (
-  <footer style={{ background: '#0a0a0a', padding: '5rem 1.75rem 2.5rem', marginTop: 'auto', position: 'relative' }}>
-    {/* Subtle top glow */}
-    <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', width: '80%', height: '1px', background: 'linear-gradient(90deg, transparent, rgba(124,58,237,0.5), transparent)' }} />
-    
-    <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative', zIndex: 1 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: '4rem', paddingBottom: '3rem', borderBottom: '1px solid rgba(255,255,255,.08)' }}>
+const Footer: React.FC = () => {
+  const [email, setEmail] = useState('');
+  const [signedUp, setSignedUp] = useState(false);
 
-        {/* Brand col */}
-        <div>
-          <div style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: '2rem', color: '#fff', letterSpacing: '-.04em', marginBottom: '1rem' }}>
-            Studio<sup style={{ fontSize: '.65rem', verticalAlign: 'super' }}>®</sup>
+  const onNewsletter = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) setSignedUp(true);
+  };
+
+  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  return (
+    <footer className="site-footer">
+      <div className="site-footer__texture" aria-hidden />
+
+      <div className="site-footer__inner container">
+        <div className="footer-top">
+          <div className="footer-wordmark">
+            Studio<sup>®</sup>
           </div>
-          <p style={{ fontFamily: "'Inter',sans-serif", fontSize: '.9rem', color: 'rgba(255,255,255,.45)', lineHeight: 1.75, maxWidth: 300, marginBottom: '1.75rem' }}>
-            A digital design & engineering studio for founders and brands who refuse to settle for ordinary.
-          </p>
-          {/* Socials */}
-          <div style={{ display: 'flex', gap: '.75rem' }}>
-            {['X', 'in', '▲', 'Be'].map((s, i) => (
-              <a key={i} href="#" aria-label={`Social ${s}`} style={{ width: 36, height: 36, background: 'rgba(255,255,255,.08)', borderRadius: '.6rem', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Inter',sans-serif", fontSize: '.75rem', fontWeight: 700, color: 'rgba(255,255,255,.5)', textDecoration: 'none', transition: 'all .25s cubic-bezier(0.4, 0, 0.2, 1)' }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(124,58,237,.3)'; (e.currentTarget as HTMLElement).style.color = '#fff'; (e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)'; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,.08)'; (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,.5)'; (e.currentTarget as HTMLElement).style.transform = 'translateY(0)'; }}>
-                {s}
-              </a>
-            ))}
-          </div>
-        </div>
 
-        {/* Link columns */}
-        {Object.entries(LINKS).map(([heading, links]) => (
-          <div key={heading}>
-            <div style={{ fontFamily: "'Inter',sans-serif", fontSize: '.75rem', fontWeight: 700, letterSpacing: '.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,.3)', marginBottom: '1.25rem' }}>{heading}</div>
-            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '.75rem' }}>
-              {links.map(l => (
-                <li key={l.label}>
-                  <NavLink to={l.to} style={{ display: 'inline-block', fontFamily: "'Inter',sans-serif", fontSize: '.9rem', color: 'rgba(255,255,255,.5)', textDecoration: 'none', transition: 'all .2s' }}
-                    onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.color = '#fff'; e.currentTarget.style.transform = 'translateX(5px)'; }}
-                    onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.color = 'rgba(255,255,255,.5)'; e.currentTarget.style.transform = 'translateX(0)'; }}>
-                    {l.label}
+          <nav className="footer-bracket-nav" aria-label="Footer">
+            <span className="footer-bracket" aria-hidden>
+              [
+            </span>
+            <ul>
+              {FOOTER_NAV.map(item => (
+                <li key={item.path}>
+                  <NavLink
+                    to={item.path}
+                    end={item.path === '/'}
+                    className={({ isActive }) => (isActive ? 'active' : undefined)}
+                  >
+                    {item.label}
                   </NavLink>
                 </li>
               ))}
             </ul>
-          </div>
-        ))}
-      </div>
+            <span className="footer-bracket" aria-hidden>
+              ]
+            </span>
+          </nav>
 
-      {/* Bottom bar */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '1.75rem', flexWrap: 'wrap', gap: '1rem' }}>
-        <div style={{ fontFamily: "'Inter',sans-serif", fontSize: '.8rem', color: 'rgba(255,255,255,.3)' }}>
-          © {new Date().getFullYear()} Studio. All rights reserved.
+          <div className="footer-newsletter">
+            <p className="footer-newsletter__label">Sign up for studio notes &amp; project drops</p>
+            {signedUp ? (
+              <p className="footer-newsletter__thanks">You&apos;re on the list.</p>
+            ) : (
+              <form className="footer-newsletter__form" onSubmit={onNewsletter}>
+                <label htmlFor="footer-email" className="sr-only">
+                  Email for newsletter
+                </label>
+                <input
+                  id="footer-email"
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  placeholder="Your email"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                />
+                <button type="submit" className="footer-newsletter__submit" aria-label="Subscribe">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                    <path
+                      d="M7 17L17 7M17 7H9M17 7V15"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+              </form>
+            )}
+          </div>
         </div>
-        <div style={{ fontFamily: "'Inter',sans-serif", fontSize: '.8rem', color: 'rgba(255,255,255,.3)' }}>
-          Crafted with obsession. ✦
+
+        <div className="footer-hero-type" aria-hidden>
+          Studio
+        </div>
+
+        <div className="footer-bottom">
+          <div>
+            © {new Date().getFullYear()} Studio / All rights reserved
+          </div>
+
+          <div className="footer-bottom__legal">
+            <NavLink to="/faq">FAQ</NavLink>
+            <NavLink to="/contact">Contact</NavLink>
+            <a href="#">Privacy policy</a>
+            <a href="#">Terms of service</a>
+          </div>
+
+          <div className="footer-bottom__social">
+            <a href="#" aria-label="X">
+              X
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              LinkedIn
+            </a>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <span>Digital design &amp; engineering</span>
+            <button type="button" className="footer-back-top" onClick={scrollTop} aria-label="Back to top">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path
+                  d="M12 19V5M12 5l-6 6M12 5l6 6"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
-    </div>
-  </footer>
-);
+    </footer>
+  );
+};
 
 export default Footer;

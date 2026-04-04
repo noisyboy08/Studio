@@ -58,11 +58,7 @@ body {
     grid-template-columns: 1fr !important;
   }
 
-  /* Footer grid */
-  footer > div > div[style*="grid-template-columns: 2fr 1fr 1fr"] {
-    grid-template-columns: 1fr !important;
-    gap: 2.5rem !important;
-  }
+  /* Footer (class-based layout — see footer.css) */
 
   /* Pricing grid */
   .container > div[style*="grid-template-columns: repeat(auto-fit, minmax(300px"] {
