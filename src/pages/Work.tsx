@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 function useReveal() {
   useEffect(() => {
@@ -239,9 +239,9 @@ const Work: React.FC = () => {
           </div>
 
           <div style={{ textAlign: 'center', marginTop: '5rem' }}>
-            <a href="/contact" className="btn btn-dark" style={{ display: 'inline-flex' }}>
+            <Link to="/contact" className="btn btn-dark" style={{ display: 'inline-flex' }}>
               Start Your Project →
-            </a>
+            </Link>
           </div>
         </div>
       </section>
