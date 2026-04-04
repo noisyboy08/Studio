@@ -186,57 +186,47 @@
   padding: 0.65rem 0;
 }
 
-/* —— Full-bleed wordmark (readable + uses full width) —— */
+/* —— Full-bleed wordmark (architectural / MBDS-style) —— */
 .footer-hero-bleed {
   width: 100%;
   margin: 2rem 0 2.5rem;
-  padding: 1.5rem 0 1.25rem;
+  padding: 1.35rem 0 1.5rem;
+  padding-left: max(0.2rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.2rem, env(safe-area-inset-right, 0px));
   border-top: 1px solid rgba(255, 255, 255, 0.07);
-  position: relative;
-  user-select: none;
-  pointer-events: none;
-}
-
-/* Faint ring — small accent on the left */
-.footer-hero-bleed::before {
-  content: '';
-  position: absolute;
-  left: clamp(0.75rem, 4vw, 2.5rem);
-  top: 50%;
-  transform: translateY(-50%);
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: transparent;
-  pointer-events: none;
-}
-
-.footer-hero-letters {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  width: 100%;
-  padding: 0 clamp(0.35rem, 2.5vw, 2rem);
+  text-align: center;
   box-sizing: border-box;
 }
 
-.footer-hero-letter {
-  flex: 1 1 0;
-  min-width: 0;
-  text-align: center;
-  font-family: 'Bebas Neue', 'Impact', sans-serif;
+.footer-hero-eyebrow {
+  margin: 0 0 0.2rem;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(9px, 1.85vw, 11px);
   font-weight: 400;
-  font-size: clamp(2.4rem, 11.5vw, 6.75rem);
-  line-height: 0.9;
-  letter-spacing: 0;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #f2efe8;
-  /* Light depth — not a heavy smear */
-  text-shadow:
-    2px 0 0 rgba(242, 239, 232, 0.14),
-    5px 0 0 rgba(242, 239, 232, 0.07),
-    8px 0 0 rgba(242, 239, 232, 0.035);
+  color: rgba(255, 255, 255, 0.38);
+  line-height: 1.35;
+}
+
+.footer-hero-massive {
+  margin: 0;
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 16.2vw, 13.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  color: #e8e6e1;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
 /* —— Bottom row —— */
@@ -328,14 +318,12 @@
 
   .footer-hero-bleed {
     margin: 1.35rem 0 1.75rem;
-    padding: 1.15rem 0 1rem;
+    padding: 1.1rem 0 1.15rem;
   }
 
-  .footer-hero-letter {
-    font-size: clamp(1.85rem, 15vw, 4.5rem);
-    text-shadow:
-      1px 0 0 rgba(242, 239, 232, 0.12),
-      3px 0 0 rgba(242, 239, 232, 0.06);
+  .footer-hero-massive {
+    font-size: clamp(2.35rem, 19vw, 5.5rem);
+    letter-spacing: -0.05em;
   }
 
   .footer-bottom {

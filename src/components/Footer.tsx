@@ -90,16 +90,11 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Full-bleed wordmark: one column per letter so the row uses the full width */}
-        <div className="footer-hero-bleed" aria-hidden>
-          <div className="footer-hero-letters" role="presentation">
-            {'STUDIO'.split('').map((char, i) => (
-              <span key={i} className="footer-hero-letter">
-                {char}
-              </span>
-            ))}
-          </div>
-        </div>
+        {/* MBDS-style: micro tagline + massive geometric wordmark, edge-to-edge */}
+        <section className="footer-hero-bleed" aria-label="Studio wordmark">
+          <p className="footer-hero-eyebrow">Digital design &amp; engineering studio</p>
+          <p className="footer-hero-massive">STUDIO.</p>
+        </section>
 
         <div className="container">
           <div className="footer-bottom">
