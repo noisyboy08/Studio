@@ -186,21 +186,53 @@
   padding: 0.65rem 0;
 }
 
-/* —— Hero type —— */
+/* —— Hero type (distorted condensed + right “echo”) —— */
+.footer-hero-wrap {
+  position: relative;
+  padding: 2.25rem 0 2.6rem;
+  overflow: visible;
+  perspective: 1000px;
+  perspective-origin: 50% 55%;
+}
+
+/* Accent dot — nod to tight crop / print detail */
+.footer-hero-wrap::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  left: clamp(0.25rem, 2.5vw, 1.5rem);
+  top: 26%;
+  pointer-events: none;
+}
+
 .footer-hero-type {
-  font-family: 'Inter', sans-serif;
-  font-size: clamp(3.25rem, 14vw, 10.5rem);
-  font-weight: 900;
-  line-height: 0.88;
-  letter-spacing: -0.04em;
+  font-family: 'Bebas Neue', 'Arial Narrow', 'Impact', sans-serif;
+  font-size: clamp(4.25rem, 20vw, 14rem);
+  font-weight: 400;
+  line-height: 0.78;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: rgba(242, 240, 232, 0.94);
-  padding: 2rem 0 2.25rem;
-  transform: skewX(-6deg) scaleY(1.22);
-  transform-origin: 0 50%;
+  color: #eae8e4;
+  transform: skewX(11deg) scaleY(1.44) scaleX(0.92);
+  transform-origin: 50% 58%;
+  transform-style: preserve-3d;
   user-select: none;
   pointer-events: none;
-  text-shadow: 0 0 80px rgba(212, 255, 53, 0.06);
+  /* Layered smear / echo to the right */
+  text-shadow:
+    0.018em 0 0 rgba(234, 232, 228, 0.55),
+    0.042em 0 0 rgba(234, 232, 228, 0.32),
+    0.078em 0 0 rgba(234, 232, 228, 0.2),
+    0.12em 0 0 rgba(234, 232, 228, 0.12),
+    0.17em 0 0 rgba(234, 232, 228, 0.07),
+    0.22em 0 0 rgba(234, 232, 228, 0.04),
+    0.28em 0 0 rgba(234, 232, 228, 0.025);
+  filter: drop-shadow(0 0 40px rgba(212, 255, 53, 0.04));
 }
 
 /* —— Bottom row —— */
@@ -290,11 +322,27 @@
     max-width: 100%;
   }
 
-  .footer-hero-type {
+  .footer-hero-wrap {
     text-align: center;
-    transform: skewX(-4deg) scaleY(1.15);
-    transform-origin: center;
-    padding: 1.5rem 0;
+    padding: 1.5rem 0 2rem;
+  }
+
+  .footer-hero-wrap::before {
+    left: 10%;
+    top: 22%;
+    transform: none;
+  }
+
+  .footer-hero-type {
+    display: inline-block;
+    transform: skewX(8deg) scaleY(1.32) scaleX(0.94);
+    transform-origin: center 58%;
+    text-shadow:
+      0.012em 0 0 rgba(234, 232, 228, 0.5),
+      0.03em 0 0 rgba(234, 232, 228, 0.28),
+      0.055em 0 0 rgba(234, 232, 228, 0.16),
+      0.085em 0 0 rgba(234, 232, 228, 0.09),
+      0.12em 0 0 rgba(234, 232, 228, 0.05);
   }
 
   .footer-bottom {

@@ -88,8 +88,8 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="footer-hero-type" aria-hidden>
-          Studio
+        <div className="footer-hero-wrap" aria-hidden>
+          <div className="footer-hero-type">STUDIO</div>
         </div>
 
         <div className="footer-bottom">
